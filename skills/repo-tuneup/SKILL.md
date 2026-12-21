@@ -43,19 +43,20 @@ reach (a model download, a paid key), you may swap in a stand-in to test the res
 as long as the report says which parts were real.
 
 Follow each thing a user can do from the screen or command to the result, then
-follow it again when it fails: bad input, empty input, a missing key, a server
-error. Most real bugs sit in that second pass, including errors shown as success.
+follow it again when it fails: bad input, empty input, options left at their
+defaults, a missing key, a server error. Most real bugs sit in that second pass, including errors shown as success.
 
 Look for:
 
 - **Does it run?** Broken setup steps, missing dependencies, retired APIs, models
   or tools. Check these on the official page, not from memory, and give the date.
-- **Is it honest?** Compare the project's name, title and every README claim with
-  the code. Metrics with no script or data behind them count as unsupported.
+- **Is it honest?** Compare the project's name, title, on-screen text, AI prompts
+  and every README claim with what the code can deliver. A prompt that asks for
+  sources the code never stored is a false claim too. Metrics with no script or data behind them count as unsupported.
 - **Would it survive being public?** Skip this if it only ever runs on the user's
   own machine. Otherwise: addresses fixed to `localhost`, visitors seeing or
   wiping each other's data, unsafe file names, open routes that spend the owner's
-  API quota, no size limits, and data or memory needs the host cannot meet.
+  API quota, no size limits, cross-site access open to everyone, and data or memory needs the host cannot meet.
 - **Is anything exposed?** Keys, `.env` files, database dumps, uploaded documents
   and other people's personal data. Check git history too.
 - **What is dead?** Unused files, duplicated code, leftover template files,

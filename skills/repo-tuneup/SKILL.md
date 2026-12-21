@@ -38,13 +38,24 @@ Change nothing in the repo. Read the code, not only the README, then try to run
 the project by following its own setup steps. Install into a virtual environment
 or a copy outside the repo. Ask before anything that spends money or API quota,
 sends messages, deploys, or touches a live database. If you cannot run it, say
-why; never write "works" about something you did not run.
+why; never write "works" about something you did not run. If one part is out of
+reach (a model download, a paid key), you may swap in a stand-in to test the rest,
+as long as the report says which parts were real.
+
+Follow each thing a user can do from the screen or command to the result, then
+follow it again when it fails: bad input, empty input, a missing key, a server
+error. Most real bugs sit in that second pass, including errors shown as success.
 
 Look for:
 
-- **Does it run?** Broken setup steps, missing dependencies, retired APIs or models.
-- **Is it honest?** Compare every README claim with the code. Metrics with no
-  script or data behind them count as unsupported.
+- **Does it run?** Broken setup steps, missing dependencies, retired APIs, models
+  or tools. Check these on the official page, not from memory, and give the date.
+- **Is it honest?** Compare the project's name, title and every README claim with
+  the code. Metrics with no script or data behind them count as unsupported.
+- **Would it survive being public?** Skip this if it only ever runs on the user's
+  own machine. Otherwise: addresses fixed to `localhost`, visitors seeing or
+  wiping each other's data, unsafe file names, open routes that spend the owner's
+  API quota, no size limits, and data or memory needs the host cannot meet.
 - **Is anything exposed?** Keys, `.env` files, database dumps, uploaded documents
   and other people's personal data. Check git history too.
 - **What is dead?** Unused files, duplicated code, leftover template files,
@@ -76,12 +87,28 @@ good shape, say so and stop; do not invent work.
 its value. Tell the user to revoke it now, before any cleanup: deleting the file
 leaves it in the history. Do not rewrite history yourself.
 
+**For someone else's personal data** (a resume, an ID, a customer list), say what
+kind of data it is without quoting it. Explain that deleting the file hides it
+from the current version only, and that clearing the history needs a rewrite and
+a force-push, which is the owner's decision.
+
 ## 3. Plan
 
 Below the report, propose 2 to 5 phases, fewer if fewer will do. Each has one
 theme, lists the finding numbers it fixes, and leaves the project working when
 merged. A common order is: make it run, remove what is unused, test the risky
 logic, make the README true.
+
+Fix what is there before adding anything new. Then ask up to three short questions
+whose answers would change the plan, each with your suggested answer. Usual ones:
+
+- When a claim is false: change the words, or build the feature?
+- Is anything unused being kept for later? Do not plan to remove a feature until
+  you know.
+- What are the limits: free hosting, which API keys, a deadline?
+
+Before listing a file for deletion, check what depends on it, including the
+folder it keeps alive, since git does not store empty folders.
 
 Then stop and wait for the user to approve or change the plan. Running the skill
 is not approval, because they have not seen the findings yet.

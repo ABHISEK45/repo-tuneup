@@ -38,7 +38,9 @@ Change nothing in the repo. Read the code, not only the README, then try to run
 the project by following its own setup steps. Install into a virtual environment
 or a copy outside the repo. Ask before anything that spends money or API quota,
 sends messages, deploys, or touches a live database. If you cannot run it, say
-why; never write "works" about something you did not run.
+why; never write "works" about something you did not run. If one part is out of
+reach (a model download, a paid key), you may swap in a stand-in to test the rest,
+as long as the report says which parts were real.
 
 Look for:
 
@@ -76,12 +78,22 @@ good shape, say so and stop; do not invent work.
 its value. Tell the user to revoke it now, before any cleanup: deleting the file
 leaves it in the history. Do not rewrite history yourself.
 
+**For someone else's personal data** (a resume, an ID, a customer list), say what
+kind of data it is without quoting it. Explain that deleting the file hides it
+from the current version only, and that clearing the history needs a rewrite and
+a force-push, which is the owner's decision.
+
 ## 3. Plan
 
 Below the report, propose 2 to 5 phases, fewer if fewer will do. Each has one
 theme, lists the finding numbers it fixes, and leaves the project working when
 merged. A common order is: make it run, remove what is unused, test the risky
 logic, make the README true.
+
+Before proposing to remove a feature, ask whether they want to keep it: something
+unused today may be planned for later. Before listing a file for deletion, check
+what depends on it, including the folder it keeps alive, since git does not store
+empty folders.
 
 Then stop and wait for the user to approve or change the plan. Running the skill
 is not approval, because they have not seen the findings yet.

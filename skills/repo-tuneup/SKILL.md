@@ -1,6 +1,6 @@
 ---
 name: repo-tuneup
-description: Clean up an existing GitHub repo in small phases. Audits it first without changing code, agrees a short plan with you, then opens one pull request per phase for you to merge. Built for portfolio repos, useful on any repo you own. Run it with /repo-tuneup.
+description: Clean up an existing GitHub repo in small phases. Audits it first without changing code, agrees a short plan with you, then opens one pull request per phase for you to merge. Built for portfolio repos, useful on any repo you own. It runs only when you call it by name.
 disable-model-invocation: true
 ---
 

@@ -31,8 +31,7 @@ Read-only. Find out:
   `tuneup/` branches but no plan, ask the user for it before planning again,
   because their earlier answers live there.
 
-If `gh` is missing or signed out, continue with plain `git`. You will push the
-branch and give the user GitHub's compare link to open the pull request.
+If `gh` is missing or signed out, continue with plain `git` (see step 4.6).
 
 ## 2. Audit
 
@@ -46,7 +45,8 @@ as long as the report says which parts were real.
 
 Follow each thing a user can do from the screen or command to the result, then
 follow it again when it fails: bad input, empty input, options left at their
-defaults, a missing key, a server error. Most real bugs sit in that second pass, including errors shown as success.
+defaults, a missing key, a server error. Most real bugs sit in that second
+pass, including errors shown as success.
 
 Look for:
 
@@ -54,11 +54,13 @@ Look for:
   or tools. Check these on the official page, not from memory, and give the date.
 - **Is it honest?** Compare the project's name, title, on-screen text, AI prompts
   and every README claim with what the code can deliver. A prompt that asks for
-  sources the code never stored is a false claim too. Metrics with no script or data behind them count as unsupported.
+  sources the code never stored is a false claim too. Metrics with no script or
+  data behind them count as unsupported.
 - **Would it survive being public?** Skip this if it only ever runs on the user's
   own machine. Otherwise: addresses fixed to `localhost`, visitors seeing or
   wiping each other's data, unsafe file names, open routes that spend the owner's
-  API quota, no size limits, cross-site access open to everyone, and data or memory needs the host cannot meet.
+  API quota, no size limits, cross-site access open to everyone, and data or
+  memory needs the host cannot meet.
 - **Is anything exposed?** Keys, `.env` files, database dumps, uploaded documents
   and other people's personal data. Check git history too.
 - **What is dead?** Unused files, duplicated code, leftover template files,
@@ -93,7 +95,8 @@ leaves it in the history. Do not rewrite history yourself.
 **For someone else's personal data** (a resume, an ID, a customer list), say what
 kind of data it is without quoting it. Explain that deleting the file hides it
 from the current version only, and that clearing the history needs a rewrite and
-a force-push, which is the owner's decision.
+a force-push, which is the owner's decision. If they want it, give them the
+commands to run themselves; you never rewrite history.
 
 ## 3. Plan
 
@@ -123,8 +126,11 @@ off each phase there when its pull request is opened.
 
 ## 4. One phase at a time
 
-1. **Start fresh.** Confirm the previous pull request is merged, then update the
-   default branch and create `tuneup/phase-<N>-<topic>` from it.
+1. **Start fresh.** Confirm the previous pull request is merged: with `gh`, check
+   its state; without it, compare the files on the default branch with the phase
+   branch. Do not rely on commit history alone, because a squash or rebase merge
+   puts different commits on the default branch. Then update the default branch
+   and create `tuneup/phase-<N>-<topic>` from it.
 2. **Make the change.** Only this phase's findings. Prefer deleting to adding,
    the standard library to a new package, and one clear function to a new layer.
    Match the style already there. If you find something new, mention it; do not
@@ -151,7 +157,9 @@ off each phase there when its pull request is opened.
 
    The last two lines let a session in another folder pick up the plan, so keep
    them complete. Without `gh`, push the branch and show this description in the
-   chat, with the commands to compare and merge.
+   chat. For a GitHub remote, add the link
+   `https://github.com/<owner>/<repo>/compare/<default>...<branch>`, where the
+   user opens the pull request; otherwise give the commands to compare and merge.
 7. **Stop.** Give the user the link and one thing worth checking. Start the next
    phase only once they have merged this one.
 

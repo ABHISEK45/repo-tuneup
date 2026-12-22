@@ -26,8 +26,10 @@ Read-only. Find out:
   ask which repo the pull requests should target.
 - **Identity:** `git config user.name` and `user.email`. If either is unset, or
   names a bot or AI tool, ask the user for theirs and set it for this repo only.
-- **Earlier run:** look for `tuneup/` branches and pull requests. If there are any,
-  read the plan in the latest pull request and continue from there (step 4).
+- **Earlier run:** look for `.git/repo-tuneup-plan.md`, `tuneup/` branches and
+  pull requests. If you find a plan, continue from it (step 4). If there are
+  `tuneup/` branches but no plan, ask the user for it before planning again,
+  because their earlier answers live there.
 
 If `gh` is missing or signed out, continue with plain `git`. You will push the
 branch and give the user GitHub's compare link to open the pull request.
@@ -114,6 +116,11 @@ folder it keeps alive, since git does not store empty folders.
 Then stop and wait for the user to approve or change the plan. Running the skill
 is not approval, because they have not seen the findings yet.
 
+Once they approve, save the plan to `.git/repo-tuneup-plan.md`: the phases with
+their findings, the user's answers, and the commit name to use. Inside `.git`
+it is never committed, but a later session in the same folder can read it. Tick
+off each phase there when its pull request is opened.
+
 ## 4. One phase at a time
 
 1. **Start fresh.** Confirm the previous pull request is merged, then update the
@@ -122,7 +129,8 @@ is not approval, because they have not seen the findings yet.
    the standard library to a new package, and one clear function to a new layer.
    Match the style already there. If you find something new, mention it; do not
    slip it in.
-3. **Prove it.** Run the tests, and run the app or the part you changed. If
+3. **Prove it.** Run the tests, and run the app or the part you changed. Use a
+   port nothing else is using, and stop any server you start before you finish. If
    something fails and the fix is outside this phase, stop and explain.
 4. **Check the diff.** Read `git diff` in full for secrets, stray files and
    unrelated edits. Stage files by name.
@@ -137,10 +145,13 @@ is not approval, because they have not seen the findings yet.
    **Changed:** <what and why, with finding numbers>
    **Tested:** <commands run and their real results>
    **Not done:** <anything skipped or still risky>
+   **Decisions:** <the user's answers that shape later phases>
    **Next phases:** <the remaining plan, one line each with its findings>
    ```
 
-   The last line is how a later session picks up the plan, so keep it complete.
+   The last two lines let a session in another folder pick up the plan, so keep
+   them complete. Without `gh`, push the branch and show this description in the
+   chat, with the commands to compare and merge.
 7. **Stop.** Give the user the link and one thing worth checking. Start the next
    phase only once they have merged this one.
 

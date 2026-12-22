@@ -71,6 +71,8 @@ To pick up later, run it again from the same folder. It saves the approved plan 
   a provider's model retirement page, to check whether something is out of date.
 - No other service is involved, and the author receives nothing.
 
+See the [Privacy](PRIVACY.md) policy.
+
 ## How it was tested
 
 It was run in fresh Claude Code sessions on practice copies:

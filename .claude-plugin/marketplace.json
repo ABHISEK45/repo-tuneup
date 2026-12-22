@@ -1,0 +1,12 @@
+{
+  "name": "repo-tuneup",
+  "description": "The repo-tuneup skill for Claude Code",
+  "owner": { "name": "Abhisek Thakur" },
+  "plugins": [
+    {
+      "name": "repo-tuneup",
+      "source": "./",
+      "description": "Clean up an existing GitHub repo in small phases: audit first, then one pull request per phase for you to merge."
+    }
+  ]
+}

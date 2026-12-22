@@ -60,6 +60,19 @@ to paste.
 To pick up later, run it again from the same folder. It saves the approved plan in
 `.git/repo-tuneup-plan.md`, which is never committed.
 
+## What it reads and sends
+
+- **Reads:** your repo's files and git history, and your git name and email.
+- **Stores:** the approved plan, including the commit name and email, in
+  `.git/repo-tuneup-plan.md` on your computer. It is never committed or sent
+  anywhere.
+- **Sends:** it pushes branches to your repo's remote, usually GitHub, and opens
+  pull requests there with `gh`. It may read public documentation pages, such as
+  a provider's model retirement page, to check whether something is out of date.
+- No other service is involved, and the author receives nothing.
+
+See the [Privacy](PRIVACY.md) policy.
+
 ## How it was tested
 
 It was run in fresh Claude Code sessions on practice copies:

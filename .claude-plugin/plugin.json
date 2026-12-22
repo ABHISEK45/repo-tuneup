@@ -2,7 +2,10 @@
   "name": "repo-tuneup",
   "description": "Clean up an existing GitHub repo in small phases: audit first, then one pull request per phase for you to merge.",
   "version": "0.1.1",
-  "author": { "name": "Abhisek Thakur" },
+  "author": {
+    "name": "Abhisek Thakur"
+  },
   "homepage": "https://github.com/ABHISEK45/repo-tuneup",
-  "license": "MIT"
+  "license": "MIT",
+  "repository": "https://github.com/ABHISEK45/repo-tuneup"
 }

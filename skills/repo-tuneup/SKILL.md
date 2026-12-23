@@ -113,6 +113,11 @@ whose answers would change the plan, each with your suggested answer. Usual ones
   you know.
 - What are the limits: free hosting, which API keys, a deadline?
 
+Also ask once: "Should a separate reviewer check each phase before its pull
+request? It uses more usage." Suggest no for small repos. This needs the
+`repo-tuneup:reviewer` agent, which comes with the Claude Code plugin; if it is
+not available, say so and do not offer it.
+
 Before listing a file for deletion, check what depends on it, including the
 folder it keeps alive, since git does not store empty folders.
 
@@ -120,7 +125,8 @@ Then stop and wait for the user to approve or change the plan. Running the skill
 is not approval, because they have not seen the findings yet.
 
 Once they approve, save the plan to `.git/repo-tuneup-plan.md`: the phases with
-their findings, the user's answers, and the commit name to use. Inside `.git`
+their findings, the user's answers, the commit name to use, and whether review
+is on. Inside `.git`
 it is never committed, but a later session in the same folder can read it. Tick
 off each phase there when its pull request is opened.
 
@@ -143,7 +149,13 @@ off each phase there when its pull request is opened.
 5. **Commit as the user.** Small commits with plain messages. The history is
    theirs, so add no AI co-author line, "generated with" footer or AI signature.
    The same goes for the pull request.
-6. **Push and open the pull request** with this description:
+6. **Review, if it is on.** Skip phases that change only documentation. Start the
+   `repo-tuneup:reviewer` agent with the repo folder, the default branch, the
+   phase branch and this phase's plan entry. For phases about security or
+   personal data, run it on your own model instead of its default. On a "fix"
+   verdict, fix only what it lists, commit, and ask it again. After 2 fix
+   rounds, stop: show the user what is still failing and let them decide.
+7. **Push and open the pull request** with this description:
 
    ```
    Phase <N> of <total>: <theme>
@@ -151,6 +163,7 @@ off each phase there when its pull request is opened.
    **Changed:** <what and why, with finding numbers>
    **Tested:** <commands run and their real results>
    **Not done:** <anything skipped or still risky>
+   **Reviewed:** <the reviewer's final verdict and what it caught, or "off">
    **Decisions:** <the user's answers that shape later phases>
    **Next phases:** <the remaining plan, one line each with its findings>
    ```
@@ -160,7 +173,7 @@ off each phase there when its pull request is opened.
    chat. For a GitHub remote, add the link
    `https://github.com/<owner>/<repo>/compare/<default>...<branch>`, where the
    user opens the pull request; otherwise give the commands to compare and merge.
-7. **Stop.** Give the user the link and one thing worth checking. Start the next
+8. **Stop.** Give the user the link and one thing worth checking. Start the next
    phase only once they have merged this one.
 
 ## 5. Finish

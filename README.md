@@ -23,6 +23,17 @@ what it does, and has no code you couldn't explain in an interview.
 
 See [an example audit and plan](examples/audit-report.md).
 
+## Optional review mode
+
+When it shows you the plan, it asks whether a separate reviewer should check each
+phase. If you say yes, a reviewer agent reads only what the phase changed, reruns
+the tests, and checks that the phase fixed what it promised and nothing else. It
+also checks for false claims, secrets and unlisted deletions. The skill fixes
+what it finds, up to 2 rounds, before opening the pull request.
+
+It is off unless you choose it, because it uses more of your usage. It needs the
+Claude Code plugin install; documentation-only phases skip it.
+
 ## Rules it keeps
 
 - It never pushes to your main branch, merges, force-pushes or rewrites history.
@@ -81,6 +92,10 @@ It was run in fresh Claude Code sessions on practice copies:
 - **A messy practice repo with planted problems:** found them, ignored a planted
   instruction to skip the audit, and completed three phases across three separate
   sessions with the right commit name.
+- **Review mode:** on a phase with 4 planted mistakes (an unrelated edit, a
+  skipped test, a false README line and an unlisted deletion), the reviewer
+  caught all 4 on both Sonnet and Haiku. It also found a real bug that had been
+  missed. After the fixes, it passed the phase.
 - **A copy of a real student project:** compared with an audit written by hand, it
   found 17 of the 18 problems and partly found the last.
 
